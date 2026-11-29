@@ -1,4 +1,3 @@
-
 import { Pool } from "pg";
 import config from "../config";
 
@@ -21,10 +20,30 @@ export const initDB=async()=>{
          )
           
           `)
+<<<<<<< HEAD
+=======
+           await pool.query(`
+          CREATE TABLE IF NOT EXISTS profile(
+          id SERIAL PRIMARY KEY,
+          user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+          bio TEXT,
+          address TEXT,
+          phone VARCHAR(15),
+          gender VARCHAR(15),
+          created_at TIMESTAMP DEFAULT NOW(),
+          updated_at TIMESTAMP DEFAULT NOW()
+         )
+          
+          `)
+>>>>>>> ddc11da8c55c5c94da440de71c6fda0db5595800
          console.log('Database connected');
          
      }catch(error){
          console.log(error);
          
      }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> ddc11da8c55c5c94da440de71c6fda0db5595800
