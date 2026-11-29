@@ -24,3 +24,10 @@ const createProfile=async(req:Request,res:Response)=>{
 export const profileController={
     createProfile
 }
+
+//JWT 
+// JSON web Token
+// Used for verifying user
+// It's a digital token
+// JWT consists of 3 parts
+// Header  
