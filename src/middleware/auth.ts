@@ -34,7 +34,11 @@ const auth=async(req:Request,res:Response,next:NextFunction)=>{
       message:'Forbidden result',
     })
     }
-    next();
+
+    req.user=decode;
+    console.log("Request----",req);
+    
+    // next();
     
 }
 export default auth
