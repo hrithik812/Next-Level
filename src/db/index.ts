@@ -20,8 +20,6 @@ export const initDB=async()=>{
          )
           
           `)
-<<<<<<< HEAD
-=======
            await pool.query(`
           CREATE TABLE IF NOT EXISTS profile(
           id SERIAL PRIMARY KEY,
@@ -35,15 +33,10 @@ export const initDB=async()=>{
          )
           
           `)
->>>>>>> ddc11da8c55c5c94da440de71c6fda0db5595800
          console.log('Database connected');
          
      }catch(error){
          console.log(error);
          
      }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> ddc11da8c55c5c94da440de71c6fda0db5595800
