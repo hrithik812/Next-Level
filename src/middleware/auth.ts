@@ -1,17 +1,17 @@
 import type { NextFunction, Request, Response } from "express";
-import jwt from 'jsonwebtoken'
+import jwt, { type JwtPayload } from 'jsonwebtoken'
 import config from "../config";
 import { pool } from "../db";
-const auth=async(req:Request,res:Response,next:NextFunction)=>{
-    // console.log('This is protected route');
-    // next();
-    //1->check if the token exists
-    // 2->Verify yhem
-    // 3->Check if the user exists
-    // 4->Check if the user is active
-    const token=req.headers.authorization
+import type { Role } from "../types";
+
+
+const auth=(...roles:Role[])=>{
+  return async(req:Request,res:Response,next:NextFunction)=>{
+      console.log("Roles----",roles);
+      try{
+ const token=req.headers.authorization
     if(!token){
-        res.status(401).json({
+       return res.status(401).json({
       success:false,
       message:'Unauthorized access!!',
     })}
@@ -23,22 +23,39 @@ const auth=async(req:Request,res:Response,next:NextFunction)=>{
     
     
     if(!user.rowCount){
-         res.status(404).json({
+       return  res.status(404).json({
       success:false,
       message:'User not found',
     })
     }
       if(!user.rows[0].is_active){
-         res.status(403).json({
+      return   res.status(403).json({
       success:false,
       message:'Forbidden result',
     })
     }
+  //role=["admin","agent","user"]
 
+    if(roles.length && !roles.includes(user.rows[0].role)){
+     return res.status(401).json({
+      success:false,
+      message:'Unauthorized Access',
+    })
+    }
     req.user=decode;
-    console.log("Request----",req);
     
+    next();
+      }catch(err:any){
+        next(err)
+      }
+    // console.log('This is protected route');
     // next();
+    //1->check if the token exists
+    // 2->Verify yhem
+    // 3->Check if the user exists
+    // 4->Check if the user is active
+   
     
+}
 }
 export default auth

@@ -5,10 +5,10 @@ import bcrypt from "bcryptjs";
 
 const createUserIntoDB=async(payload:IUser)=>{
 
-    const {name,age,password,email}=payload
+    const {name,age,password,email,role}=payload
     const hash=await bcrypt.hash(password,10);
 
-    const result=await pool.query(`INSERT INTO users (name,email,password,age) values ($1,$2,$3,$4) RETURNING *`,[name,email,hash,age])
+    const result=await pool.query(`INSERT INTO users (name,email,password,age,role) values ($1,$2,$3,$4,COALESCE($5,'user')) RETURNING *`,[name,email,hash,age,role])
       
     delete result.rows[0].password;
     console.log(hash);

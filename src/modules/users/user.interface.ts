@@ -3,5 +3,6 @@ export interface IUser{
     email:string;
     age?:number|null;
     password:string; 
-    is_active?:boolean;  
+    is_active?:boolean;
+    role?:string;
 }
