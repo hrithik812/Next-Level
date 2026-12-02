@@ -7,6 +7,7 @@ import { authRoute } from "./modules/auth/auth.route";
 import logger from "./middleware/logger";
 import globalErrorHandler from "./middleware/globalErrorHandler";
 import cors from 'cors'
+import cookieParser from 'cookie-parser'
 const app :Application= express()
 
 
@@ -24,7 +25,7 @@ var corsOptions = {
 
 app.use(cors(corsOptions))
 
-
+app.use(cookieParser())
 //For Form Data
 app.use("/api/v1/users",userRoute)
 app.use("/api/v1/profiles",profileRoute)

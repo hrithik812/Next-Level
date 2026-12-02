@@ -1,10 +1,22 @@
+import type { Response } from "express";
 import type { ServerResponse } from "http";
 
-export const sendResponse=(res:ServerResponse,success:boolean,statusCode:number,message:string,data?:any)=>{
+type TResponse<T> = {
+    statusCode:number;
+    success:boolean;
+    message:string;
+    data?: T;
+    error?:any;
+};
+
+
+export const sendResponse=<T>(res:Response,data:TResponse<T>)=>{
        
-    const response={
-        success,message,data
-    }
-    res.writeHead(statusCode,{"Content-Type":"application/json"});
-    res.end(JSON.stringify(response));
+    res.status(data.statusCode).json({
+        success:data.success,
+        message:data.message,
+        data:data.data,
+        error:data.error
+    })
 }
+export default sendResponse
