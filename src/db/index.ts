@@ -13,9 +13,8 @@ export const initDB=async()=>{
           name VARCHAR(150) NOT NULL,
           email VARCHAR(150) UNIQUE NOT NULL,
           password VARCHAR(100) NOT NULL,
-          role VARCHAR(50) NOT NULL DEFAULT 'attendee'
+          role VARCHAR(50) DEFAULT 'attendee'
           CHECK (role IN ('attendee', 'organizer')),
-          is_active BOOLEAN DEFAULT true,
           created_at TIMESTAMP DEFAULT NOW(),
           updated_at TIMESTAMP DEFAULT NOW()
          )

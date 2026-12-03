@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { pool } from "../../db";
 import jwt from 'jsonwebtoken'
 import config from "../../config";
+import type { IUser } from "./auth.interface";
 const loginUserIntoDB=async(payload:{email :string,password:string})=>{
        //Check if the user exists
 
@@ -40,7 +41,19 @@ const loginUserIntoDB=async(payload:{email :string,password:string})=>{
        //    return user
        return {accessToken,user:user.rows[0]};
 }
+const createUserIntoDB=async(payload:IUser)=>{
 
+    const {name,password,email,role}=payload
+    const hash=await bcrypt.hash(password,10);
+
+    const result=await pool.query(`INSERT INTO users (name,email,password,role) values ($1,$2,$3,$4) RETURNING *`,[name,email,hash,role??'attendee'])
+      
+    delete result.rows[0].password;
+    
+    return result;
+
+}
 export const authService={
-    loginUserIntoDB
+    loginUserIntoDB,
+    createUserIntoDB
 }

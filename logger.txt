@@ -62,3 +62,11 @@ Method: GET | URL:/api/v1/users | Time :1796028250430
 Method: GET | URL:/api/v1/users | Time :1796033740060
 
 Method: GET | URL:/api/v1/users | Time :1796033761762
+
+Method: POST | URL:/api/v1/auth/signup | Time :1796294619787
+
+Method: POST | URL:/api/v1/auth/signup | Time :1796295606560
+
+Method: POST | URL:/api/v1/auth/signup | Time :1796295722768
+
+Method: POST | URL:/api/v1/auth/signup | Time :1796296173792

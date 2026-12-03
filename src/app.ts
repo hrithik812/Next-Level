@@ -15,14 +15,11 @@ app.use(express.text()) //For text
 app.use(express.urlencoded({extended:true}))  
 app.use(logger)
 
-//For Form Data
+//For User Route
 app.use("/api/v1/users",userRoute)
 app.use("/api/v1/profiles",profileRoute)
 app.use("/api/v1/auth",authRoute)
 
 
 export default app
-//There are two type of software design pattern
 
-// 1)MVC
-// 2)Modular
