@@ -13,34 +13,50 @@ export const initDB=async()=>{
           name VARCHAR(150) NOT NULL,
           email VARCHAR(150) UNIQUE NOT NULL,
           password VARCHAR(100) NOT NULL,
-          role VARCHAR(50) DEFAULT 'attendee'
+          role VARCHAR(50) NOT NULL DEFAULT 'attendee'
           CHECK (role IN ('attendee', 'organizer')),
-          ,
           is_active BOOLEAN DEFAULT true,
           created_at TIMESTAMP DEFAULT NOW(),
           updated_at TIMESTAMP DEFAULT NOW()
          )
           
           `)
-           await pool.query(`
+          await pool.query(`
           CREATE TABLE IF NOT EXISTS events(
           id SERIAL PRIMARY KEY,
-           user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
-          title VARCHAR(255) NOT NULL , 
+          organizer_id INT NOT NULL  REFERENCES users(id) ON DELETE CASCADE,
+          title VARCHAR(255) NOT NULL, 
           description TEXT NOT NULL,
           category VARCHAR(100) NOT NULL,
           date TIMESTAMP NOT NULL,
           location VARCHAR(255) NOT NULL,
-          total_seats INTEGER NO NULL,
+          total_seats INT NOT NULL
           CHECK (total_seats>0),
-          bio TEXT,
-          address TEXT,
-          phone VARCHAR(15),
-          gender VARCHAR(15),
+          available_seats INT NOT NULL
+          CHECK (
+           available_seats >= 0
+           AND available_seats <= total_seats
+         ),
+          price NUMERIC(10, 2) NOT NULL
+          CHECK (price >= 0),
           created_at TIMESTAMP DEFAULT NOW(),
           updated_at TIMESTAMP DEFAULT NOW()
          )
-          
+          `)
+          await pool.query(`
+          CREATE TABLE IF NOT EXISTS bookings(
+          id SERIAL PRIMARY KEY,
+          event_id INT NOT NULL references events(id) ON DELETE CASCADE,
+          attendee_id INT UNIQUE references users(id) ON DELETE CASCADE,
+          tickets_booked INT NOT NULL,
+          CHECK (tickets_booked>0),
+          total_price NUMERIC(10, 2) NOT NULL
+          CHECK (total_price >= 0),
+          status VARCHAR(50) DEFAULT 'cancelled'
+          CHECK (status IN ('cancelled', 'confirmed')),
+          created_at TIMESTAMP DEFAULT NOW(),
+          updated_at TIMESTAMP DEFAULT NOW()
+         )
           `)
          console.log('Database connected');
          
