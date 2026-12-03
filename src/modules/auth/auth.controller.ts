@@ -28,11 +28,11 @@ const signupUser=async(req:Request,res:Response)=>{
 
     res.status(200).json({
     success:true,
-    message:'User Created',
+    message:'User Registered Successfully',
     data:result?.rows[0]
    })
     }catch(err:any){
-      
+     
     res.status(500).json({
     success:false,
     message:err.message,
