@@ -26,16 +26,12 @@ const loginUserIntoDB=async(payload:{email :string,password:string})=>{
          throw new Error("Invalid credentials")
 
        }
-         if(!user.rows[0].is_active){
-         throw new Error("User is not active")
-
-       }
        const jwtPayload={
         id:user.rows[0].id,
         name:user.rows[0].name,
         email:user.rows[0].email
        }
-       const accessToken=jwt.sign(jwtPayload,config.secret_key,{expiresIn:"1d"})
+       const accessToken=jwt.sign(jwtPayload,config.secret_key,{expiresIn:"7d"})
        delete user.rows[0].password
 
        //    return user
@@ -46,6 +42,11 @@ const createUserIntoDB=async(payload:IUser)=>{
     const {name,password,email,role}=payload
     const hash=await bcrypt.hash(password,10);
 
+    const emailExists=await pool.query(`Select * from users where email=$1`,[email])
+
+    if(emailExists.rowCount>0){
+        throw new Error("Email already exists")
+    }
     const result=await pool.query(`INSERT INTO users (name,email,password,role) values ($1,$2,$3,$4) RETURNING *`,[name,email,hash,role??'attendee'])
       
     delete result.rows[0].password;

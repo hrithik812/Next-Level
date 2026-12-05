@@ -1,7 +1,14 @@
-export interface IUser{
+export interface IEvents{
     name:string;
-    email:string;
-    age?:number|null;
-    password:string; 
-    is_active?:boolean;  
+    title:string;
+    description:string;
+    category:string;
+    date:Date; 
+    location:string;  
+    total_seats:number;
+    available_seats:number;
+    price:number;
+    organizer_id:number;
+    created_at:Date;
+    updated_at:Date;
 }

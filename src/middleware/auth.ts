@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import jwt from 'jsonwebtoken'
+import jwt, { type JwtPayload } from 'jsonwebtoken'
 import config from "../config";
 import { pool } from "../db";
 const auth=async(req:Request,res:Response,next:NextFunction)=>{
@@ -17,28 +17,29 @@ const auth=async(req:Request,res:Response,next:NextFunction)=>{
     })}
 
     const decode=jwt.verify(token,config.secret_key) as JwtPayload
+    
 
     
-    const user=await pool.query(`Select * from users where email=$1`,[decode.email])
-    
-    
-    if(!user.rowCount){
+    const userObj=await pool.query(`Select * from users where email=$1`,[decode.email])
+    if(!userObj.rowCount){
          res.status(404).json({
       success:false,
       message:'User not found',
     })
     }
-      if(!user.rows[0].is_active){
+     const user=userObj.rows[0]
+
+
+    if(user.role!=='organizer'){
          res.status(403).json({
       success:false,
-      message:'Forbidden result',
+      message:'User is not authorized to create events',
     })
     }
 
-    req.user=decode;
-    console.log("Request----",req);
+    req.user=user;
     
-    // next();
+    next();
     
 }
 export default auth

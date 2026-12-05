@@ -1,17 +1,16 @@
 import { Router} from "express";
-import { userController } from './user.controller';
-import { profileController } from "../profile/profile.controller";
+import { eventsController } from './events.controller';
 import auth from "../../middleware/auth";
 
 const router=Router()
 
 
 //api/v1/events
-router.post("/",userController.createUser)
-router.get("/",auth,userController.getUsers)
-router.get("/:id",userController.getParticularUser)
-router.put("/:id",userController.updateParticularUserIntoDB)
-router.delete("/:id",userController.deleteParticularUserFromDB)
+router.post("/",auth,eventsController.createEvents)
+router.get("/",auth,eventsController.getEvents)
+// router.get("/:id",eventsController.getParticularEvent)
+// router.put("/:id",eventsController.updateParticularEventIntoDB)
+// router.delete("/:id",eventsController.deleteParticularEventFromDB)
 
 
 
