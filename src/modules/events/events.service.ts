@@ -17,29 +17,31 @@ const createEventsIntoDB=async(payload:IEvents,organizer_id:number)=>{
 
 }
 
-const getEventsFromDB=async()=>{
-
-
-    const result=await pool.query(`SELECT * FROM events`)
+const getEventsFromDB=async(search?:string)=>{
+    
+    if(search && search.trim()){
+    const result=await pool.query(`Select * from events where title ilike $1 OR description ilike $1 order by created_at desc`,[`%${search.trim()}%`])
+    
+    return result;
+    }
+    const result=await pool.query(`SELECT * FROM events order by created_at desc`)
    
     
     return result;
-
-
 }
 
 
-// const getparticularUserFromDB=async(id:string)=>{
+const getparticularEventFromDB=async(id:string)=>{
 
 
-//     const result=await pool.query(`SELECT * FROM users where id=$1`,[id])
+    const result=await pool.query(`SELECT * FROM events inner join users on events.organizer_id=users.id where events.id=$1`,[id])
    
     
-//     return result;
+    return result;
  
 
 
-// }
+}
 
 // const updateParticularUserIntoDB=async(payload:Partial<IUser>,id:string)=>{
 
@@ -68,7 +70,7 @@ const getEventsFromDB=async()=>{
 export const eventsService={
 createEventsIntoDB,
 getEventsFromDB,
-// getparticularUserFromDB,
+ getparticularEventFromDB,
 // updateParticularUserIntoDB,
 // deleteParticularUserFroDB
 }

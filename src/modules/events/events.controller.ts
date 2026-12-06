@@ -48,26 +48,26 @@ const getEvents=async(req:Request, res:Response) => {
     }
 }
 
-// const getParticularEvent=async(req:Request, res:Response) => {
-//      try{
-//        const {id}=req.params
-//        const result=await eventsService.getparticularUserFromDB(id as string)
+const getParticularEvent=async(req:Request, res:Response) => {
+     try{
+       const {id}=req.params
+       const result=await eventsService.getparticularEventFromDB(id as string)
 
-//        res.status(200).json({
-//        success:true,
-//        message:'Users fetched successfully',
-//        data:result.rows
-//        })
+       res.status(200).json({
+       success:true,
+       message:'Event fetched successfully',
+       data:result.rows
+       })
 
-//      }catch(err:any){
-//       res.status(500).json({
-//       success:false,
-//      message:err.message,
-//       error:err
+     }catch(err:any){
+      res.status(500).json({
+      success:false,
+     message:err.message,
+      error:err
 
-//      })
-//     }
-// }
+     })
+    }
+}
 // const updateParticularEventIntoDB=async(req:Request, res:Response) => {
 //      try{
 //        const {id}=req.params
@@ -121,7 +121,7 @@ const getEvents=async(req:Request, res:Response) => {
 export const eventsController={
     createEvents,
     getEvents,
-    // getParticularEvent,
+    getParticularEvent,
     // updateParticularEventIntoDB,
     // deleteParticularEventFromDB
 }
