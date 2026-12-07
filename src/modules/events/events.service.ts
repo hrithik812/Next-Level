@@ -32,10 +32,17 @@ const getEventsFromDB=async(search?:string)=>{
 
 
 const getparticularEventFromDB=async(id:string)=>{
-
+   if (!id || isNaN(Number(id)) || Number(id) <= 0) {
+    throw new Error("Invalid event ID");
+   }
 
     const result=await pool.query(`SELECT * FROM events inner join users on events.organizer_id=users.id where events.id=$1`,[id])
    
+    if(result.rowCount===0){
+       throw new Error("Event not found");
+    }
+    delete result.rows[0].password;
+
     
     return result;
  
@@ -43,16 +50,16 @@ const getparticularEventFromDB=async(id:string)=>{
 
 }
 
-// const updateParticularUserIntoDB=async(payload:Partial<IUser>,id:string)=>{
+const updateParticularEventIntoDB=async(payload:Partial<IEvents>,id:string)=>{
 
-//        const {name,password,age,is_active}=payload
-//        const result=await pool.query(`UPDATE users SET 
-//        name=COALESCE($1,name),password=COALESCE($2,password),
-//        age=COALESCE($3,age),is_active=COALESCE($4,is_active)
-//        where id=$5 RETURNING *`,[name??null,password??null,age??null,is_active??null,id])
+       const {name,password,age,is_active}=payload
+       const result=await pool.query(`UPDATE users SET 
+       name=COALESCE($1,name),password=COALESCE($2,password),
+       age=COALESCE($3,age),is_active=COALESCE($4,is_active)
+       where id=$5 RETURNING *`,[name??null,password??null,age??null,is_active??null,id])
 
-//        return result;
-// }
+       return result;
+}
 
 // const deleteParticularUserFroDB=async(id:string)=>{
 
@@ -71,6 +78,6 @@ export const eventsService={
 createEventsIntoDB,
 getEventsFromDB,
  getparticularEventFromDB,
-// updateParticularUserIntoDB,
+updateParticularEventIntoDB,
 // deleteParticularUserFroDB
 }

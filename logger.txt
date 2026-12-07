@@ -106,3 +106,19 @@ Method: POST | URL:/api/v1/events | Time :1796484187652
 Method: POST | URL:/api/v1/events | Time :1796484295582
 
 Method: POST | URL:/api/v1/events | Time :1796484320705
+
+Method: GET | URL:/api/v1/events/5 | Time :1796619517993
+
+Method: GET | URL:/api/v1/events/5 | Time :1796619691892
+
+Method: GET | URL:/api/v1/events/8 | Time :1796619815162
+
+Method: GET | URL:/api/v1/events/8 | Time :1796624879048
+
+Method: GET | URL:/api/v1/events/8 | Time :1796625155289
+
+Method: GET | URL:/api/v1/events/8 | Time :1796625568402
+
+Method: GET | URL:/api/v1/events/8 | Time :1796625635579
+
+Method: GET | URL:/api/v1/events/asd | Time :1796625642407

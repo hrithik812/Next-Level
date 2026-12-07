@@ -6,6 +6,13 @@ const createEvents=async(req:Request,res:Response)=>{
 
 
     try{
+        const user=req.user 
+    if(user.role!=='organizer'){
+       return res.status(403).json({
+      success:false,
+      message:'User is not authorized to create events',
+    })
+    }
     console.log("Request Body----",req.user);
     const result=await eventsService.createEventsIntoDB(req.body,req.user?.id)
 
@@ -60,6 +67,22 @@ const getParticularEvent=async(req:Request, res:Response) => {
        })
 
      }catch(err:any){
+          if (err.message === "Invalid event ID") {
+      return res.status(400).json({
+        success: false,
+        message: err.message
+      });
+    }
+
+    if (err.message === "Event not found") {
+      return res.status(404).json({
+        success: false,
+        message: err.message
+      });
+    }
+
+
+
       res.status(500).json({
       success:false,
      message:err.message,
@@ -68,24 +91,24 @@ const getParticularEvent=async(req:Request, res:Response) => {
      })
     }
 }
-// const updateParticularEventIntoDB=async(req:Request, res:Response) => {
-//      try{
-//        const {id}=req.params
-//        const result=await eventsService.updateParticularUserIntoDB(req.body,id as string)
+const updateParticularEventIntoDB=async(req:Request, res:Response) => {
+     try{
+       const {id}=req.params
+       const result=await eventsService.updateParticularEventIntoDB(req.body,id as string)
 
-//       res.status(200).json({
-//       success:true,
-//       message:'User Updated Successfully',
-//       data:result.rows[0]
-//       })
-//      }catch(err:any){
-//        res.status(500).json({
-//       success:false,
-//       message:err?.message,
-//       error:err
-//      })
-//     }
-// }
+      res.status(200).json({
+      success:true,
+      message:'User Updated Successfully',
+      data:result.rows[0]
+      })
+     }catch(err:any){
+       res.status(500).json({
+      success:false,
+      message:err?.message,
+      error:err
+     })
+    }
+}
 
 // const deleteParticularEventFromDB=async(req:Request,res:Response)=>{
   
@@ -122,7 +145,7 @@ export const eventsController={
     createEvents,
     getEvents,
     getParticularEvent,
-    // updateParticularEventIntoDB,
+    updateParticularEventIntoDB,
     // deleteParticularEventFromDB
 }
 
