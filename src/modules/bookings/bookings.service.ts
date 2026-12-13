@@ -5,8 +5,7 @@ import type { IBooking } from "./bookings.interface";
 
 const createEventsIntoDB=async(payload:IBooking,organizer_id:number)=>{
 
-    const {title,description,category,date,location,total_seats,price}=payload
-    const available_seats=total_seats;
+    const {event_id,tickets_booked}=payload
     const result=await pool.query(`INSERT INTO events (title,description,category,date,location,total_seats,available_seats,price,organizer_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,[title,description,category,date,location,total_seats,available_seats,price,organizer_id])
       
     delete result.rows[0].password;
