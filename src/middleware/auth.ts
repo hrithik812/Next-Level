@@ -30,12 +30,6 @@ const auth=async(req:Request,res:Response,next:NextFunction)=>{
      const user=userObj.rows[0]
 
 
-    if(user.role!=='organizer'){
-         res.status(403).json({
-      success:false,
-      message:'User is not authorized to create events',
-    })
-    }
 
     req.user=user;
     

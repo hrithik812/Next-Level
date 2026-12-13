@@ -1,14 +1,4 @@
-export interface IEvents{
-    name:string;
-    title:string;
-    description:string;
-    category:string;
-    date:Date; 
-    location:string;  
-    total_seats:number;
-    available_seats:number;
-    price:number;
-    organizer_id:number;
-    created_at:Date;
-    updated_at:Date;
+export interface IBooking{
+    event_id:number;
+    tickets_booked:number;
 }
