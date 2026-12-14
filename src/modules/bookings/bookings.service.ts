@@ -2,18 +2,36 @@ import { pool } from "../../db";
 
 import bcrypt from "bcryptjs";
 import type { IBooking } from "./bookings.interface";
+import type { Response } from "express";
 
-const createEventsIntoDB=async(payload:IBooking,organizer_id:number)=>{
+const createBookingsIntoDB=async(req:Request,res:Response)=>{
 
-    const {event_id,tickets_booked}=payload
-    const result=await pool.query(`INSERT INTO events (title,description,category,date,location,total_seats,available_seats,price,organizer_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,[title,description,category,date,location,total_seats,available_seats,price,organizer_id])
-      
-    delete result.rows[0].password;
+   const {event_id,tickets_booked}=req.body as IBooking;
+
+   const user_id=req.user?.id;
+   const eventResponse=await pool.query(`Select * from events where id=$1`,[event_id]);
+
+    if(eventResponse.rowCount===0){
+    return res.status(404).json({
+        success:false,
+        message:'Event not found'
+    })
+    }
+    const eventData=eventResponse.rows[0];
     
-    return result;
+    if(eventData.organizer_id===user_id){
+        return res.status(403).json({
+        success:false,
+        message:'Forbiddenen:You can not book your own events'
+    })
+    }
+    
+
+    // const result=await pool.query(`INSERT INTO bookings(event_id,tickets_booked) values ($1,$2) RETURNING *`,[event_id,tickets_booked])
+      
+    
+    // return result;
  
-
-
 }
 
 // const getEventsFromDB=async(search?:string)=>{
@@ -73,10 +91,10 @@ const createEventsIntoDB=async(payload:IBooking,organizer_id:number)=>{
 
 // }
 
-export const eventsService={
-createEventsIntoDB,
-getEventsFromDB,
- getparticularEventFromDB,
-updateParticularEventIntoDB,
+export const bookingsService={
+createBookingsIntoDB,
+// getEventsFromDB,
+//  getparticularEventFromDB,
+// updateParticularEventIntoDB,
 // deleteParticularUserFroDB
 }

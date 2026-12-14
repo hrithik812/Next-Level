@@ -1,18 +1,16 @@
 import type { Request, Response } from "express";
 import { pool } from "../../db";
-import { eventsService } from "./bookings.service";
+import { bookingsService } from "./bookings.service";
 
 const createBookingEvent=async(req:Request,res:Response)=>{
 
 
     try{
-    console.log("Request Body----",req.user);
-
-    const result=await eventsService.createEventsIntoDB(req.body,req.user?.id)
+    const result=await bookingsService.createBookingsIntoDB(req,res)
 
     res.status(200).json({
     success:true,
-    message:'Event created successfully',
+    message:'Tickets booked successfully',
     data:result?.rows[0]
    })
     }catch(err:any){
