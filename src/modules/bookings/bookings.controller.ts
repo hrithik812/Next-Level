@@ -27,25 +27,24 @@ const createBookingEvent=async(req:Request,res:Response)=>{
 
 
 
-// const getEvents=async(req:Request, res:Response) => {
-//      try{
-//        const result=await eventsService.getEventsFromDB()
+const getBookingEvents=async(req:Request, res:Response) => {
+     try{
+       const result=await bookingsService.getBookingsFromDB()
 
-//        res.status(200).json({
-//        success:true,
-//        message:'Users fetched successfully',
-//        data:result.rows
-//        })
+       res.status(200).json({
+       success:true,
+       message:'Bookings retreived successfully',
+       data:result.rows
+       })
 
-//      }catch(err:any){
-//       res.status(500).json({
-//       success:false,
-//      message:err.message,
-//       error:err
-
-//      })
-//     }
-// }
+     }catch(err:any){
+      res.status(500).json({
+      success:false,
+      message:err.message,
+      error:err
+     })
+    }
+}
 
 // const getUserBookingEvents=async(req:Request, res:Response) => {
 //      try{
@@ -135,7 +134,7 @@ const createBookingEvent=async(req:Request,res:Response)=>{
 
 export const bookingsController={
     createBookingEvent,
-    // getUserBookingEvents,
+    getBookingEvents,
     // deleteBookingEvent,
 }
 

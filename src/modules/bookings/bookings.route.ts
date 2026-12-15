@@ -8,7 +8,7 @@ const router=Router()
 
 //api/v1/events
 router.post("/",auth,authorizeRole("attendee","organizer"),bookingsController.createBookingEvent)
-// router.get("/",auth,eventsController.getEvents)
+router.get("/",auth,bookingsController.getBookingEvents)
 // router.get("/:id",eventsController.getParticularEvent)
 // router.put("/:id",eventsController.updateParticularEventIntoDB)
 // router.delete("/:id",eventsController.deleteParticularEventFromDB)
