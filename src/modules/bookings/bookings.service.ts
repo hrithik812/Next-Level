@@ -58,7 +58,7 @@ const createBookingsIntoDB=async(req:Request,res:Response)=>{
 const getBookingsFromDB=async(search?:string)=>{
     
     if(search && search.trim()){
-    const result=await pool.query(`Select * from events where title ilike $1 OR description ilike $1 order by created_at desc`,[`%${search.trim()}%`])
+    const result=await pool.query(`Select * from bookings where attendee_id like $1  order by created_at desc`,[])
     
     return result;
     }
