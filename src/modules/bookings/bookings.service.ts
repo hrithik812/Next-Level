@@ -125,7 +125,7 @@ const cancelBookingFroDB=async(bookingId:string,res:Response,userID:String)=>{
         message:'A booking can not be cancelled after the event has started'
       })
      }
-    const result2=await pool.query(`Update bookings as b set b.status='cancelled',updated_at=CURRENT_TIMESTAMP  where b.id=$1 RETURNING *`,[id])
+    const result2=await pool.query(`Update bookings as b set b.status='cancelled',updated_at=CURRENT_TIMESTAMP  where b.id=$1 RETURNING *`,[bookingId])
 
     
     return result2;
