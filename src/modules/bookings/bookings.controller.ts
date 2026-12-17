@@ -1,14 +1,15 @@
 import type { Request, Response } from "express";
 import { pool } from "../../db";
 import { bookingsService } from "./bookings.service";
+import type { IBooking } from "./bookings.interface";
 
 const createBookingEvent=async(req:Request,res:Response)=>{
 
 
     try{
     const result=await bookingsService.createBookingsIntoDB(req,res)
-
-    res.status(200).json({
+    
+    return res.status(200).json({
     success:true,
     message:'Tickets booked successfully',
     data:result?.rows[0]
@@ -29,12 +30,26 @@ const createBookingEvent=async(req:Request,res:Response)=>{
 
 const getBookingEvents=async(req:Request, res:Response) => {
      try{
-       const result=await bookingsService.getBookingsFromDB()
+       const result=await bookingsService.getBookingsFromDB(req?.user?.id)
+
+    const data = result?.rows.map((booking:IBooking) => ({
+    id: booking.id,
+    event: {
+        id: booking.event_id,
+        title: booking.title,
+        date: booking.date,
+        location: booking.location
+    },
+    tickets_booked: booking.tickets_booked,
+    total_price: booking.total_price,
+    status: booking.status,
+    created_at: booking.created_at
+    }));
 
        res.status(200).json({
        success:true,
        message:'Bookings retreived successfully',
-       data:result.rows
+       data:data
        })
 
      }catch(err:any){
@@ -101,41 +116,36 @@ const getBookingEvents=async(req:Request, res:Response) => {
 //     }
 // }
 
-// const deleteBookingEvent=async(req:Request,res:Response)=>{
+const cancelBookingEvent=async(req:Request,res:Response)=>{
   
 
-//   try{ 
-//       const {id}=req.params;
-//       const result=await eventsService.deleteParticularUserFroDB(id as string)
+  try{ 
+      const {id}=req.params;
+     
+      const userID=req?.user?.id
+      const result=await bookingsService.cancelBookingFroDB(id as string,res,userID as string)
+            
 
-       
-//        if(!result?.rowCount){
-//         return  res.status(200).json({
-//       success:false,
-//       message:'No user found'  
-//        })
-//       }
+      res.status(200).json({
+      success:true,
+      message:'User Deleted Successfully',
+      data:result?.rows[0]
+     })
 
-//       res.status(200).json({
-//       success:true,
-//       message:'User Deleted Successfully',
-//       data:result.rows[0]
-//      })
+    }catch(err:any){
+      res.status(500).json({
+      success:false,
+      message:err?.message,
+      error:err
+     })
+    }
 
-//     }catch(err:any){
-//       res.status(500).json({
-//       success:false,
-//       message:err?.message,
-//       error:err
-//      })
-//     }
-
-// }
+}
 
 export const bookingsController={
     createBookingEvent,
     getBookingEvents,
-    // deleteBookingEvent,
+    cancelBookingEvent,
 }
 
 

@@ -184,3 +184,39 @@ Method: POST | URL:/api/v1/bookings/ | Time :1797319276471
 Method: POST | URL:/api/v1/bookings/ | Time :1797319421411
 
 Method: POST | URL:/api/v1/bookings/ | Time :1797319836389
+
+Method: GET | URL:/api/v1/bookings | Time :1797487253422
+
+Method: GET | URL:/api/v1/bookings | Time :1797487292773
+
+Method: GET | URL:/api/v1/bookings | Time :1797487363210
+
+Method: GET | URL:/api/v1/bookings | Time :1797487580982
+
+Method: GET | URL:/api/v1/bookings | Time :1797487640306
+
+Method: GET | URL:/api/v1/bookings | Time :1797490431857
+
+Method: PATCH | URL:/api/v1/bookings/5/cancel | Time :1797501981446
+
+Method: PATCH | URL:/api/v1/bookings/5/cancel | Time :1797502009790
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797502849872
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797502884038
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797504431531
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797508897573
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797509011274
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797509243602
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797509256239
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797509316813
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797509365322
+
+Method: PATCH | URL:/api/v1/bookings/3/cancel | Time :1797509476485

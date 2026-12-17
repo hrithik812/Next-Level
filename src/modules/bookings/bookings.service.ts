@@ -1,15 +1,13 @@
 import { pool } from "../../db";
 
 import bcrypt from "bcryptjs";
-import type { IBooking } from "./bookings.interface";
-import type { Response } from "express";
+import type { IBookingCreation } from "./bookings.interface";
+import type { Request, Response } from "express";
 
 const createBookingsIntoDB=async(req:Request,res:Response)=>{
 
-   const {event_id,tickets_booked}=req.body as IBooking;
-
-   console.log()
-   const user_id=req.user?.id;
+   const {event_id,tickets_booked}=(req.body ?? {}) as unknown as IBookingCreation;
+   const user_id=req?.user?.id;
    const eventResponse=await pool.query(`Select * from events where id=$1`,[event_id]);
 
     if(eventResponse.rowCount===0){
@@ -55,18 +53,14 @@ const createBookingsIntoDB=async(req:Request,res:Response)=>{
  
 }
 
-const getBookingsFromDB=async(search?:string)=>{
+const getBookingsFromDB=async(attendee_id:number)=>{
     
-    if(search && search.trim()){
-    const result=await pool.query(`Select * from bookings where attendee_id like $1  order by created_at desc`,[])
-    
-    return result;
-    }
-    const result=await pool.query(`SELECT * FROM events order by created_at desc`)
-   
+    const result=await pool.query(`Select * from bookings b JOIN events e on b.event_id=e.id where b.attendee_id=$1  order by b.created_at desc`,[attendee_id])
     
     return result;
+    
 }
+
 
 
 // const getparticularEventFromDB=async(id:string)=>{
@@ -99,23 +93,49 @@ const getBookingsFromDB=async(search?:string)=>{
 //        return result;
 // }
 
-// const deleteParticularUserFroDB=async(id:string)=>{
+const cancelBookingFroDB=async(bookingId:string,res:Response,userID:String)=>{
 
-
-//       const result=await pool.query(`DELETE FROM users
-//        where id=$1`,[id])     
+      const result=await pool.query(`Select b.*,e.date from bookings b inner join events e ON b.event_id=e.id where b.id=$1`,[bookingId])
+    //   const result=await pool.query(`DELETE FROM users
+    //    where id=$1`,[id]) 
+     const data=result?.rows[0]
+     
+     if(!result?.rowCount){
+        return  res.status(404).json({
+      success:false,
+      message:'No booking found'  
+       })
+      }
+      console.log("USERID & ATTENDEE ID",userID,data.attendee_id)
+      if(Number(userID)!==Number(data.attendee_id)){
+      return  res.status(403).json({
+      success:false,
+      message:'Forbidden Request'  
+       })
+      }
+      if(data.status=='cancelled'){
+      return  res.status(409).json({
+      success:false,
+      message:'Booking conflict'  
+       })
+      }
+    if(new Date(data.date)<new Date()){
+        return res.status(400).json({
+        success:false,
+        message:'A booking can not be cancelled after the event has started'
+      })
+     }
+    const result2=await pool.query(`Update bookings as b set b.status='cancelled',updated_at=CURRENT_TIMESTAMP  where b.id=$1 RETURNING *`,[id])
 
     
-//     return result;
- 
+    return result2;
 
-
-// }
+}
 
 export const bookingsService={
 createBookingsIntoDB,
 getBookingsFromDB,
 //  getparticularEventFromDB,
 // updateParticularEventIntoDB,
-// deleteParticularUserFroDB
+cancelBookingFroDB
 }
