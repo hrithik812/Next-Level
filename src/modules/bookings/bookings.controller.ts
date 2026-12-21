@@ -128,7 +128,7 @@ const cancelBookingEvent=async(req:Request,res:Response)=>{
 
       res.status(200).json({
       success:true,
-      message:'User Deleted Successfully',
+      message:'Booking cancelled successfully',
       data:result?.rows[0]
      })
 

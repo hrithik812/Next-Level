@@ -2,6 +2,7 @@ import { pool } from "../../db";
 
 import bcrypt from "bcryptjs";
 import type { IEvents } from "./events.interface";
+import type { Request, Response } from "express";
 
 const createEventsIntoDB=async(payload:IEvents,organizer_id:number)=>{
 
@@ -49,16 +50,57 @@ const getparticularEventFromDB=async(id:string)=>{
 
 
 }
+const UPDATABLE_FIELDS = [
+  "title",
+  "description",
+  "category",
+  "date",
+  "location",
+  "total_seats",
+  "price",
+] as const;
+const updateParticularEventIntoDB=async(req:Request,res:Response)=>{
 
-const updateParticularEventIntoDB=async(payload:Partial<IEvents>,id:string)=>{
+       const {id}=req.params;
+       const user=req.user;
+        const providedEntries = UPDATABLE_FIELDS.filter(
+        (field) => req.body[field] !== undefined
+        );
 
-       const {name,password,age,is_active}=payload
-       const result=await pool.query(`UPDATE users SET 
-       name=COALESCE($1,name),password=COALESCE($2,password),
-       age=COALESCE($3,age),is_active=COALESCE($4,is_active)
-       where id=$5 RETURNING *`,[name??null,password??null,age??null,is_active??null,id])
+        if (providedEntries.length === 0) {
+        return res.status(400).json({
+            success: false,
+            message: "At least one updatable field is required",
+        });
+        }
+       const{title,description,category,date,location,total_seats,price}=req.body
+       let available_seats;
+       const result=await pool.query(`select * from  events where id=$1`,[id])
+       console.log("Result---",result);
+        if(!result?.rowCount){
+        return  res.status(404).json({
+        success:false,
+        message:'No event found'  
+         })
+        }
+        const eventData=result?.rows[0]
+        if(Number(eventData.organizer_id)!==Number(id)){
+        return  res.status(403).json({
+        success:false,
+        message:'Not allowed to update this event'  
+         })
+        } 
+        if(total_seats){
+            available_seats=eventData.available_seats+(total_seats-eventData.total_seats)
+        }
+       const updateResult=await pool.query(`UPDATE users SET 
+       title=COALESCE($1,title),description=COALESCE($2,description),
+       category=COALESCE($3,category),date=COALESCE($4,date),location=COALESCE($5,location),total_seats=COALESCE($6,location),
+       avaiable_seats=COALESCE($8,avaiable_seats)
+       price=COALESCE($7,price)
+       where id=$8 RETURNING *`,[title??null,description??null,category??null,date??null,location??null,total_seats??null,price??null,id])
 
-       return result;
+       return updateResult;
 }
 
 // const deleteParticularUserFroDB=async(id:string)=>{

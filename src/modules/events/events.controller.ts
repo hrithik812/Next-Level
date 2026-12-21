@@ -94,7 +94,11 @@ const getParticularEvent=async(req:Request, res:Response) => {
 const updateParticularEventIntoDB=async(req:Request, res:Response) => {
      try{
        const {id}=req.params
-       const result=await eventsService.updateParticularEventIntoDB(req.body,id as string)
+       const user=req.user
+
+       console.log("User---",user);
+       
+       const result=await eventsService.updateParticularEventIntoDB(req,res)
 
       res.status(200).json({
       success:true,
