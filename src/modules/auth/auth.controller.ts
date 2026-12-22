@@ -5,10 +5,10 @@ const loginUser=async(req:Request,res:Response)=>{
    
  
 try{
-   const result=await authService.loginUserIntoDB(req.body)
+   const result=await authService.loginUserIntoDB(req,res)
           res.status(200).json({
       success:true,
-      message:"User logged in successfully",
+      message:"Login successful",
       data:result
      })
 }catch(err:any){
@@ -24,7 +24,7 @@ const signupUser=async(req:Request,res:Response)=>{
 
     try{
 
-    const result=await authService.createUserIntoDB(req.body)
+    const result=await authService.createUserIntoDB(req,res)
 
     res.status(200).json({
     success:true,

@@ -93,6 +93,8 @@ const updateParticularEventIntoDB=async(req:Request,res:Response)=>{
         if(total_seats){
             available_seats=eventData.available_seats+(total_seats-eventData.total_seats)
         }
+
+       const update=await pool.query(`Select * from bookings`)
        const updateResult=await pool.query(`UPDATE users SET 
        title=COALESCE($1,title),description=COALESCE($2,description),
        category=COALESCE($3,category),date=COALESCE($4,date),location=COALESCE($5,location),total_seats=COALESCE($6,location),

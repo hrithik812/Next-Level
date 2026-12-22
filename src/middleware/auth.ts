@@ -13,10 +13,10 @@ const auth=async(req:Request,res:Response,next:NextFunction)=>{
     if(!token){
         res.status(401).json({
       success:false,
-      message:'Unauthorized access!!',
+      message:'Missing or Invalid Token',
     })}
 
-    const decode=jwt.verify(token,config.secret_key) as JwtPayload
+    const decode=jwt.verify(token as string,config.secret_key) as JwtPayload
     
 
     

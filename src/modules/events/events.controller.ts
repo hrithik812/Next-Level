@@ -6,14 +6,6 @@ const createEvents=async(req:Request,res:Response)=>{
 
 
     try{
-        const user=req.user 
-    if(user.role!=='organizer'){
-       return res.status(403).json({
-      success:false,
-      message:'User is not authorized to create events',
-    })
-    }
-    console.log("Request Body----",req.user);
     const result=await eventsService.createEventsIntoDB(req.body,req.user?.id)
 
     res.status(200).json({
@@ -95,8 +87,6 @@ const updateParticularEventIntoDB=async(req:Request, res:Response) => {
      try{
        const {id}=req.params
        const user=req.user
-
-       console.log("User---",user);
        
        const result=await eventsService.updateParticularEventIntoDB(req,res)
 
