@@ -19,8 +19,8 @@ const createEventsIntoDB=async(payload:IEvents,organizer_id:number)=>{
 }
 
 const getEventsFromDB=async(search?:string)=>{
-    
     if(search && search.trim()){
+    
     const result=await pool.query(`Select * from events where title ilike $1 OR description ilike $1 order by created_at desc`,[`%${search.trim()}%`])
     
     return result;

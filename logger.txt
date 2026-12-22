@@ -296,3 +296,23 @@ Method: POST | URL:/api/v1/auth/signup | Time :1797937180505
 Method: POST | URL:/api/v1/events | Time :1797937854078
 
 Method: POST | URL:/api/v1/events | Time :1797937951754
+
+Method: POST | URL:/api/v1/events | Time :1797940275182
+
+Method: GET | URL:/api/v1/events | Time :1797940369573
+
+Method: GET | URL:/api/v1/events | Time :1797940458263
+
+Method: GET | URL:/api/v1/events?search=Nodejs | Time :1797940540439
+
+Method: GET | URL:/api/v1/events?search=Advance | Time :1797940590817
+
+Method: GET | URL:/api/v1/events?search=Advance | Time :1797940635748
+
+Method: GET | URL:/api/v1/events?search=Advance | Time :1797940684621
+
+Method: GET | URL:/api/v1/events?search=Advance | Time :1797940759262
+
+Method: GET | URL:/api/v1/events?search=Advance | Time :1797940800659
+
+Method: GET | URL:/api/v1/events?search=Advance | Time :1797940920013

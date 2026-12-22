@@ -29,11 +29,14 @@ const createEvents=async(req:Request,res:Response)=>{
 
 const getEvents=async(req:Request, res:Response) => {
      try{
-       const result=await eventsService.getEventsFromDB()
+        const {search}=req.query
+        console.log(search);
+        
+       const result=await eventsService.getEventsFromDB(search as string)
 
        res.status(200).json({
        success:true,
-       message:'Users fetched successfully',
+       message:'Events retrieved successfully',
        data:result.rows
        })
 
