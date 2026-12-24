@@ -29,3 +29,11 @@ export default app
 
 // 1)MVC
 // 2)Modular
+
+
+// Four Problems hiding in SQL
+
+// String SQL
+// Raw SQL queries are just string to Typescript --No warning on mistakes
+//Result.rows is any
+//

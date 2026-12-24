@@ -14,8 +14,6 @@ const createUserIntoDB=async(payload:IUser)=>{
     console.log(hash);
     
     return result;
- 
-
 
 }
 
